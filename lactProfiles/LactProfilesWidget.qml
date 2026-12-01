@@ -3,6 +3,7 @@ import Quickshell.Io
 import qs.Common
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 // Lists LACT profiles from /etc/lact/config.yaml and applies one with
 // `sudo -n lact-apply <name>` (NOPASSWD rule in /etc/sudoers.d/lact-apply).
@@ -100,7 +101,7 @@ PluginComponent {
 
     horizontalBarPill: Row {
         spacing: Theme.spacingXS
-        DankIcon {
+        DIcon {
             name: "bolt"
             size: Theme.iconSize - 6
             color: root.busyProfile !== "" ? Theme.primary : Theme.surfaceText
@@ -116,7 +117,7 @@ PluginComponent {
 
     verticalBarPill: Column {
         spacing: Theme.spacingXS
-        DankIcon {
+        DIcon {
             name: "bolt"
             size: Theme.iconSize - 6
             color: root.busyProfile !== "" ? Theme.primary : Theme.surfaceText
@@ -151,7 +152,7 @@ PluginComponent {
                     : Math.max(Theme.fontSizeSmall - 4, Math.floor(basePx * Math.min(1, (width - Theme.spacingM * 2) / groupProbe.implicitWidth)))
 
                 // Same group at full size, only measured
-                DankButtonGroup {
+                DButtonGroup {
                     id: groupProbe
                     visible: false
                     size: "small"
@@ -159,7 +160,7 @@ PluginComponent {
                     model: profileGroup.model
                 }
 
-                DankButtonGroup {
+                DButtonGroup {
                     id: profileGroup
                     size: "small"
                     textSize: groupBox.labelPx
